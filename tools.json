@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Filament length",
+    "unit": "metres",
+    "fields": [
+      {
+        "label": "Weight (g)",
+        "default": 85.0
+      },
+      {
+        "label": "Grams per metre",
+        "default": 3.0
+      }
+    ],
+    "expr": "a/b"
+  },
+  {
+    "name": "Filament cost",
+    "unit": "\u20ac",
+    "fields": [
+      {
+        "label": "Weight (g)",
+        "default": 85.0
+      },
+      {
+        "label": "Price (\u20ac/kg)",
+        "default": 22.0
+      }
+    ],
+    "expr": "a/1000*b"
+  },
+  {
+    "name": "Print cost total",
+    "unit": "\u20ac",
+    "fields": [
+      {
+        "label": "Filament (\u20ac)",
+        "default": 1.9
+      },
+      {
+        "label": "Hours",
+        "default": 6.0
+      },
+      {
+        "label": "Power (kW)",
+        "default": 0.12
+      },
+      {
+        "label": "Price (\u20ac/kWh)",
+        "default": 0.32
+      }
+    ],
+    "expr": "a+b*c*d"
+  },
+  {
+    "name": "Print time estimate",
+    "unit": "hours",
+    "fields": [
+      {
+        "label": "Volume (cm\u00b3)",
+        "default": 60.0
+      },
+      {
+        "label": "Flow (mm\u00b3/s)",
+        "default": 8.0
+      }
+    ],
+    "expr": "a*1000/b/3600"
+  },
+  {
+    "name": "Scale volume factor",
+    "unit": "x volume",
+    "fields": [
+      {
+        "label": "Scale (%)",
+        "default": 150.0
+      }
+    ],
+    "expr": "(a/100)**3"
+  },
+  {
+    "name": "Scaled weight",
+    "unit": "g",
+    "fields": [
+      {
+        "label": "Weight now (g)",
+        "default": 85.0
+      },
+      {
+        "label": "Scale (%)",
+        "default": 150.0
+      }
+    ],
+    "expr": "a*(b/100)**3"
+  },
+  {
+    "name": "Spool prints left",
+    "unit": "prints",
+    "fields": [
+      {
+        "label": "Spool left (g)",
+        "default": 640.0
+      },
+      {
+        "label": "Per print (g)",
+        "default": 85.0
+      }
+    ],
+    "expr": "a/b"
+  },
+  {
+    "name": "Layer count",
+    "unit": "layers",
+    "fields": [
+      {
+        "label": "Height (mm)",
+        "default": 60.0
+      },
+      {
+        "label": "Layer height (mm)",
+        "default": 0.2
+      }
+    ],
+    "expr": "a/b"
+  },
+  {
+    "name": "Infill weight saving",
+    "unit": "g saved",
+    "fields": [
+      {
+        "label": "Solid weight (g)",
+        "default": 140.0
+      },
+      {
+        "label": "Infill (%)",
+        "default": 20.0
+      },
+      {
+        "label": "Shell share (%)",
+        "default": 45.0
+      }
+    ],
+    "expr": "a*(1-(c+(100-c)*b/100)/100)"
+  },
+  {
+    "name": "Nozzle flow max",
+    "unit": "mm\u00b3/s",
+    "fields": [
+      {
+        "label": "Line width (mm)",
+        "default": 0.45
+      },
+      {
+        "label": "Layer (mm)",
+        "default": 0.2
+      },
+      {
+        "label": "Speed (mm/s)",
+        "default": 60.0
+      }
+    ],
+    "expr": "a*b*c"
+  },
+  {
+    "name": "Failure cost risk",
+    "unit": "\u20ac expected",
+    "fields": [
+      {
+        "label": "Print cost (\u20ac)",
+        "default": 4.2
+      },
+      {
+        "label": "Failure rate (%)",
+        "default": 12.0
+      }
+    ],
+    "expr": "a*b/100"
+  },
+  {
+    "name": "Sell price with margin",
+    "unit": "\u20ac",
+    "fields": [
+      {
+        "label": "Cost (\u20ac)",
+        "default": 4.2
+      },
+      {
+        "label": "Margin (%)",
+        "default": 60.0
+      }
+    ],
+    "expr": "a/(1-b/100)"
+  }
+]
